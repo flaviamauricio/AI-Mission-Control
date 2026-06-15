@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mission Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">AI-Learning-Game</p>
+      <h1>AI Mission Control</h1>
+    </div>
+    <div class="topbar-actions">
+      <button id="exportProgress" class="button secondary" type="button">Export JSON</button>
+      <label class="button secondary file-button" for="importProgress">Import JSON</label>
+      <input id="importProgress" type="file" accept="application/json">
+      <button id="resetAllProgress" class="button danger" type="button">Reset All</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="dashboard-grid" aria-label="Dashboard overview">
+      <article class="panel stat-card">
+        <span class="stat-label">Current XP</span>
+        <strong id="currentXp">0</strong>
+      </article>
+      <article class="panel stat-card">
+        <span class="stat-label">Current Level</span>
+        <strong id="currentLevel">1</strong>
+      </article>
+      <article class="panel stat-card">
+        <span class="stat-label">Completed Missions</span>
+        <strong id="completedCount">0</strong>
+      </article>
+      <article class="panel stat-card">
+        <span class="stat-label">Unlocked Badges</span>
+        <strong id="badgeCount">0</strong>
+      </article>
+      <article class="panel progress-card">
+        <div class="panel-heading">
+          <h2>Next Level</h2>
+          <span id="nextLevelText">0 / 150 XP</span>
+        </div>
+        <div class="progress-track" aria-label="Progress to next level">
+          <div id="levelProgressBar" class="progress-fill"></div>
+        </div>
+      </article>
+      <article class="panel recommended-card">
+        <div class="panel-heading">
+          <h2>Recommended Next Mission</h2>
+          <span id="recommendedLevel">Level 1</span>
+        </div>
+        <button id="recommendedMission" class="recommended-button" type="button">Prompt Alchemist</button>
+      </article>
+    </section>
+
+    <nav class="tabs" aria-label="Mission Control sections">
+      <button class="tab active" type="button" data-view="missions">Missions</button>
+      <button class="tab" type="button" data-view="details">Details</button>
+      <button class="tab" type="button" data-view="badges">Badges</button>
+      <button class="tab" type="button" data-view="skills">Skill Tree</button>
+      <button class="tab" type="button" data-view="bosses">Boss Battles</button>
+    </nav>
+
+    <section id="missionsView" class="view active">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Mission Board</p>
+          <h2>Choose your next move</h2>
+        </div>
+        <select id="levelFilter" aria-label="Filter missions by level">
+          <option value="all">All levels</option>
+        </select>
+      </div>
+      <div id="missionBoard" class="card-grid"></div>
+    </section>
+
+    <section id="detailsView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Mission Details</p>
+          <h2 id="detailTitle">Select a mission</h2>
+        </div>
+        <span id="detailMeta" class="pill">No mission selected</span>
+      </div>
+      <article id="missionDetails" class="panel detail-panel"></article>
+    </section>
+
+    <section id="badgesView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Badge Vault</p>
+          <h2>Automatic achievements</h2>
+        </div>
+      </div>
+      <div id="badgeBoard" class="badge-grid"></div>
+    </section>
+
+    <section id="skillsView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Skill Tree</p>
+          <h2>Track your AI builder growth</h2>
+        </div>
+      </div>
+      <div id="skillTree" class="skill-grid"></div>
+    </section>
+
+    <section id="bossesView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Boss Battles</p>
+          <h2>Capstone challenges</h2>
+        </div>
+      </div>
+      <div id="bossBoard" class="card-grid"></div>
+    </section>
+  </main>
+
+  <template id="emptyDetailTemplate">
+    <div class="empty-state">
+      <h3>Pick a mission from the board.</h3>
+      <p>Your steps, GPT prompt, Codex prompt, checklist, and reflection questions will appear here.</p>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+:root {
+  --bg: #f7f8fb;
+  --ink: #172033;
+  --muted: #667085;
+  --panel: #ffffff;
+  --line: #dfe4ec;
+  --accent: #226f72;
+  --accent-strong: #174d50;
+  --gold: #d98b17;
+  --green: #23845d;
+  --red: #bf3b3b;
+  --blue: #335c99;
+  --shadow: 0 14px 35px rgba(23, 32, 51, 0.08);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(34, 111, 114, 0.10), transparent 30%),
+    linear-gradient(315deg, rgba(217, 139, 23, 0.12), transparent 28%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid rgba(223, 228, 236, 0.8);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+main {
+  width: min(1220px, calc(100% - 32px));
+  margin: 28px auto 52px;
+}
+
+.eyebrow {
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.button,
+.tab,
+.mission-action,
+.recommended-button {
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  min-height: 42px;
+  padding: 10px 14px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--accent);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.button:hover,
+.tab:hover,
+.mission-action:hover,
+.recommended-button:hover {
+  transform: translateY(-1px);
+}
+
+.button.secondary,
+.tab {
+  color: var(--ink);
+  background: #ffffff;
+  border-color: var(--line);
+}
+
+.button.danger {
+  background: var(--red);
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+#importProgress {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.panel,
+.mission-card,
+.badge-card,
+.skill-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 18px;
+}
+
+.stat-card {
+  min-height: 116px;
+  display: grid;
+  align-content: space-between;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.progress-card,
+.recommended-card {
+  grid-column: span 2;
+}
+
+.panel-heading,
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-heading span,
+.pill {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.progress-track {
+  height: 16px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8edf4;
+  border: 1px solid #d7deea;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 260ms ease;
+}
+
+.recommended-button {
+  width: 100%;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 26px 0 18px;
+}
+
+.tab {
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: #ffffff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+select {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: #ffffff;
+  padding: 0 12px;
+  font-weight: 700;
+}
+
+.card-grid,
+.badge-grid,
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mission-card,
+.badge-card,
+.skill-card {
+  padding: 16px;
+}
+
+.mission-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 430px;
+  border-top: 5px solid var(--accent);
+}
+
+.mission-card.completed {
+  border-top-color: var(--green);
+}
+
+.mission-card.in-progress {
+  border-top-color: var(--gold);
+}
+
+.mission-card.boss {
+  border-top-color: var(--blue);
+}
+
+.card-topline,
+.meta-row,
+.mission-actions,
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.card-topline {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tag,
+.status,
+.small-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eef3f7;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.status.not-started {
+  background: #eef3f7;
+}
+
+.status.in-progress {
+  background: #fff4dc;
+  color: #7d520d;
+}
+
+.status.completed {
+  background: #e6f5ef;
+  color: #146644;
+}
+
+.mission-card h3 {
+  margin-bottom: 8px;
+}
+
+.goal {
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.mission-facts {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 14px;
+}
+
+.mission-facts div {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.mission-facts dt {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.mission-facts dd {
+  margin: 0;
+}
+
+.mission-actions {
+  margin-top: auto;
+}
+
+.mission-action {
+  flex: 1 1 120px;
+  min-width: 0;
+  padding-inline: 10px;
+}
+
+.mission-action.secondary {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.mission-action.danger {
+  background: #fff2f2;
+  color: var(--red);
+  border-color: #f0c9c9;
+}
+
+.detail-panel {
+  min-height: 460px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+}
+
+.detail-block {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: #fbfcfe;
+}
+
+.detail-block h3 {
+  margin-bottom: 10px;
+}
+
+.detail-block ol,
+.detail-block ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.detail-block li {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+
+.prompt-box {
+  color: #273348;
+  background: #f2f6f9;
+  border-left: 4px solid var(--accent);
+  padding: 12px;
+  border-radius: 6px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 300px;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+  gap: 8px;
+}
+
+.badge-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.badge-card {
+  min-height: 150px;
+  display: grid;
+  align-content: space-between;
+  background: #f5f7fa;
+  color: var(--muted);
+}
+
+.badge-card.unlocked {
+  background: #fffaf0;
+  color: var(--ink);
+  border-color: #f0d39f;
+}
+
+.badge-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5ebf2;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.badge-card.unlocked .badge-icon {
+  background: var(--gold);
+  color: #ffffff;
+}
+
+.skill-card {
+  min-height: 180px;
+}
+
+.skill-card .progress-track {
+  height: 12px;
+  margin-top: 14px;
+}
+
+.skill-meta {
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.requirements {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.requirements li {
+  margin: 6px 0;
+}
+
+@media (max-width: 980px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-grid,
+  .card-grid,
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  main {
+    width: min(100% - 24px, 1220px);
+    margin-top: 18px;
+  }
+
+  .topbar-actions,
+  .button {
+    width: 100%;
+  }
+
+  .button,
+  .file-button {
+    justify-content: center;
+  }
+
+  .dashboard-grid,
+  .card-grid,
+  .badge-grid,
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-card,
+  .recommended-card {
+    grid-column: span 1;
+  }
+
+  .section-heading,
+  .panel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  select {
+    width: 100%;
+  }
+
+  .mission-facts div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
